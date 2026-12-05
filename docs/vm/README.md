@@ -24,3 +24,29 @@ keeps serving and the commit is marked `.failed-<sha>`.
 - Pulls with the read-only deploy key `/srv/projects/wdc/.ssh/wdc_deploy_key`.
 - Logs: `journalctl -u frontend-autodeploy@wdc`.
 - Deploy now: `sudo systemctl start frontend-autodeploy@wdc`.
+
+## Other frontends on this VM (since 2026-12-05)
+
+Vercel blocked the team `david-taiwos-projects` on 2026-12-04 (fair-use, CPU) until 2027-01-03.
+Its sites moved here. Each uses the same `frontend-autodeploy` (checks `main` every 5 minutes),
+its own system user, its own Cloudflare Tunnel and a 127.0.0.1 port. Vercel projects and their
+deploy workflows are kept but switched off (workflows disabled through the GitHub API).
+
+| Site | User / folder | Port | App unit | Tunnel unit | Source in repo | Env |
+|---|---|---|---|---|---|---|
+| www.litchconsulting.com | `litchweb` `/srv/projects/litch-web` | 3411 | `litch-web` | `litch-web-cloudflared` | `Tee-David/litchconsulting` `frontend/` | `/etc/litchweb/env` |
+| www.meridianglobaltrainings.com | `mgtweb` `/srv/projects/mgt-web` | 3412 | `mgt-web` | `mgt-web-cloudflared` | `Tee-David/mgt` (pnpm workspace) | `/etc/mgtweb/env` |
+| www.harizeglobal.com | `harize` `/srv/projects/harize` | 3413 | `harize-web` | `harize-cloudflared` | `Tee-David/wdc-projects` `projects/harize/frontend/` | `/etc/harize/env` (empty, as on Vercel) |
+| www.rankindeed.com | `rankindeed` `/srv/projects/rankindeed` | 3414 | `rankindeed-web` | `rankindeed-cloudflared` | `Tee-David/rankindeed` `marketing/` (`vm-server.mjs`, no build) | `/etc/rankindeed/env` |
+
+- Configs: `/etc/frontend-autodeploy/<user>.conf`. Build scripts: `/srv/projects/<folder>/bin/build.sh`.
+  Optional config keys: `ARCHIVE` (paths to unpack), `STRIP`, `KEEP` (old releases kept, 1 for these).
+- Env files are single-quoted `KEY='value'` lines with LF endings (bash and systemd read them the
+  same way). Multi-line keys (PEM) are stored with literal `\n`; the code turns them back.
+- Crons that Vercel ran are systemd timers: `litch-web-cron-{sweep,backup,digest,reminders,outbox}.timer`
+  and `mgt-web-cron-weekly-attending.timer`. They call 127.0.0.1 with `CRON_SECRET`.
+- Litch invoice PDFs: Playwright's ARM Chromium headless shell in `/srv/projects/litch-web/.cache/ms-playwright`.
+- Apps read the client IP from `cf-connecting-ip` and the country from `cf-ipcountry`.
+- DNS: all four zones are on Cloudflare (wdc account). Apex redirects to www (308 redirect rule).
+  Mail records stay DNS only and point at the cPanel servers.
+- Deploy now: `sudo systemctl start frontend-autodeploy@<user>`. Logs: `journalctl -u frontend-autodeploy@<user>`.
