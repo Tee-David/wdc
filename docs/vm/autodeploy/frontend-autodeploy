@@ -65,5 +65,5 @@ fi
 log "live: $SHA"
 
 # Keep the running release and the KEEP before it.
-ls -1dt "$RELROOT/$RELPREFIX"* 2>/dev/null | grep -v -x "$(readlink -f "$BASE/current")" | tail -n +$((KEEP + 1)) | xargs -r rm -rf
+ls -1dt "$RELROOT/$RELPREFIX"* 2>/dev/null | grep -v -x "$(readlink -f "$BASE/current")" | tail -n +$((KEEP + 1)) | xargs -r rm -rf || true
 find "$BASE" -maxdepth 1 -name '.seen-*' -mtime +7 -delete
