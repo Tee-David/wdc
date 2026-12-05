@@ -4,6 +4,9 @@
 #
 # The config file sets: NAME REPO KEY RUN_AS HOMEDIR MIRROR SUBDIR BASE
 # RELROOT RELPREFIX UNIT PORT HOSTHDR, and defines build() { <sha>; }.
+# Optional: ARCHIVE (space-separated repo paths to unpack and watch,
+# default SUBDIR), STRIP (tar --strip-components, default 1), KEEP (old
+# releases to keep beside the running one, default 2).
 #
 # Flow: fetch main -> skip if SUBDIR did not change since the running release
 # -> unpack the release -> build (the build script switches `current`)
@@ -11,6 +14,7 @@
 # A failed SHA is recorded and not retried; the next commit is tried at once.
 set -euo pipefail
 CONF="$1"; . "$CONF"
+ARCHIVE=${ARCHIVE:-$SUBDIR}; STRIP=${STRIP:-1}; KEEP=${KEEP:-2}
 
 exec 8>"/run/frontend-autodeploy-$NAME.lock"; flock -n 8 || exit 0
 
@@ -29,14 +33,14 @@ CUR=$(basename "$CURDIR"); CUR=${CUR#"$RELPREFIX"}
 if [ -e "$BASE/.seen-$SHA" ]; then exit 0; fi
 
 if R git -C "$MIRROR" cat-file -e "$CUR^{commit}" 2>/dev/null \
-   && R git -C "$MIRROR" diff --quiet "$CUR" "$SHA" -- "$SUBDIR"; then
+   && R git -C "$MIRROR" diff --quiet "$CUR" "$SHA" -- $ARCHIVE; then
   touch "$BASE/.seen-$SHA"; exit 0   # no change in the app folder
 fi
 
 log "deploying $SHA (running $CUR)"
 REL="$RELROOT/$RELPREFIX$SHA"
 rm -rf "$REL"; R mkdir -p "$REL"
-R git -C "$MIRROR" archive "$SHA" "$SUBDIR" | R tar -x -C "$REL" --strip-components=1
+R git -C "$MIRROR" archive "$SHA" $ARCHIVE | R tar -x -C "$REL" --strip-components="$STRIP"
 
 # One build at a time per host: builds are heavy.
 exec 9>/run/frontend-autodeploy-build.lock; flock 9
@@ -60,6 +64,6 @@ if [ "$ok" != 1 ]; then
 fi
 log "live: $SHA"
 
-# Keep the running release and the two before it.
-ls -1dt "$RELROOT/$RELPREFIX"* 2>/dev/null | grep -v -x "$(readlink -f "$BASE/current")" | tail -n +3 | xargs -r rm -rf
+# Keep the running release and the KEEP before it.
+ls -1dt "$RELROOT/$RELPREFIX"* 2>/dev/null | grep -v -x "$(readlink -f "$BASE/current")" | tail -n +$((KEEP + 1)) | xargs -r rm -rf
 find "$BASE" -maxdepth 1 -name '.seen-*' -mtime +7 -delete
