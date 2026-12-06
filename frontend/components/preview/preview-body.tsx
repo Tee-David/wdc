@@ -28,7 +28,7 @@ const SERVICES = [
   {
     slug: "branding",
     title: "Branding & Design",
-    body: "Identity systems, logos, motion, and visuals that make brands unmistakable across every surface.",
+    body: "Identity systems, logos, motion and visuals that hold together on every surface.",
     /* Moore Designs, not the Marfaa guideline page. That page is a spread of
        body copy and small mono marks: at card size it cropped into the middle
        of a sentence and the reader saw a paragraph, not a brand. This is a
@@ -63,7 +63,7 @@ const SERVICES = [
   {
     slug: "social",
     title: "Social Media & PPC",
-    body: "Turn attention into growth with paid ads and social content that actually moves.",
+    body: "Paid ads and social content that turn attention into growth.",
     img: "/brand-work/bamssa-social-night.jpg",
   },
 ];
@@ -421,7 +421,7 @@ export default function PreviewBody({ faqs = FAQS }: { faqs?: Faq[] }) {
           <div className="pv-bar pv-reveal">
             <div className="pv-head">
               <span className="pv-eyebrow">Selected work</span>
-              <h2 className="pv-mix">Brands that get noticed, get found <b>and get results</b></h2>
+              <h2 className="pv-mix">Live work <b>we designed and built</b></h2>
               <p className="pv-lede">Every project below is live. Open any of them and see for yourself.</p>
             </div>
             <div className="pv-nav">
@@ -528,8 +528,8 @@ export default function PreviewBody({ faqs = FAQS }: { faqs?: Faq[] }) {
             <span className="pv-eyebrow">Services</span>
             <h2 className="pv-mix">Everything a brand needs to show up <b>and be taken seriously</b></h2>
             <p className="pv-lede">
-              From brand identity and websites to cross-platform apps, SEO, and AI-powered
-              software; we design and engineer the entire experience, so every touchpoint
+              From brand identity and websites to cross-platform apps, SEO, software and
+              AI; we design and engineer the entire experience, so every touchpoint
               pulls in the same direction.
             </p>
           </div>
@@ -601,7 +601,7 @@ export default function PreviewBody({ faqs = FAQS }: { faqs?: Faq[] }) {
         <div className="pv-wrap">
           <div className="pv-head pv-reveal">
             <span className="pv-eyebrow">Why WDC</span>
-            <h2 className="pv-mix">The <b>creative engine</b> behind brands that get results</h2>
+            <h2 className="pv-mix">Why clients stop <b>juggling agencies</b></h2>
           </div>
           <div className="pv-icards pv-reveal">
             {WHY.map((w) => (
@@ -623,12 +623,12 @@ export default function PreviewBody({ faqs = FAQS }: { faqs?: Faq[] }) {
         <div className="pv-wrap">
           <div className="pv-cta pv-reveal">
             <span className="pv-eyebrow">Let&rsquo;s talk</span>
-            <h2 className="pv-mix">Tell us <b>what is not working</b> yet.</h2>
+            <h2 className="pv-mix">Tell us <b>what is not working</b> yet</h2>
             <p>
               Bring the part of your brand that is stuck. We will tell you straight whether
               design, search or engineering fixes it, and what we would do first.
             </p>
-            <a className="pv-btn pv-btn--accent" href="#pv-contact">Book a Strategy Call</a>
+            <a className="pv-btn pv-btn--accent" href="#pv-contact">Book a strategy call</a>
           </div>
         </div>
       </section>
@@ -658,7 +658,7 @@ export default function PreviewBody({ faqs = FAQS }: { faqs?: Faq[] }) {
           <div className="pv-faq">
             <div className="pv-faq__aside pv-reveal">
               <div className="pv-faq__mark">?</div>
-              <h3>Questions people ask before they start.</h3>
+              <h3>Questions people ask before they start</h3>
               <p>If yours is not here, send it over and we will answer it straight.</p>
               <a className="pv-btn pv-btn--accent" href="#pv-contact">Ask a question</a>
             </div>
@@ -678,7 +678,7 @@ export default function PreviewBody({ faqs = FAQS }: { faqs?: Faq[] }) {
         <div className="pv-wrap">
           <div className="pv-head pv-reveal">
             <span className="pv-eyebrow">Reach us</span>
-            <h2 className="pv-mix"><b>Let&rsquo;s talk</b> about your brand.</h2>
+            <h2 className="pv-mix"><b>Let&rsquo;s talk</b> about your brand</h2>
           </div>
           <div className="pv-reach pv-reveal">
             <div className="pv-reach__info">

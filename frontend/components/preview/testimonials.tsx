@@ -72,7 +72,7 @@ export default function Testimonials({ quotes }: { quotes: Quote[] }) {
                     style={{ transitionDelay: on ? `${350 + slot * 60}ms` : `${slot * 60}ms` }}
                   >
                     <blockquote>
-                      <p>&ldquo;{t.before}<mark className={`pv-tq__hl pv-tq__hl--${slot % 3}`}>{t.after}</mark>&rdquo;</p>
+                      <p>&ldquo;{t.before}<mark className="pv-tq__hl">{t.after}</mark>&rdquo;</p>
                     </blockquote>
                     <figcaption>
                       <span className="pv-tq__av" aria-hidden="true">{initials(t.n)}</span>

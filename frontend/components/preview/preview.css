@@ -822,7 +822,7 @@ html:not(.dark) .pv .pv-card {
 }
 .pv-icard:nth-child(2n), .pv .pv-icard:nth-child(2n) { background: var(--paper); color: var(--ink); border-top-color: var(--rule); }
 .pv-icard h3 {
-  color: inherit; text-transform: uppercase; letter-spacing: -.02em; line-height: 1.03;
+  color: inherit; letter-spacing: -.02em; line-height: 1.08;
   font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem); max-width: 13ch;
 }
 /* No opacity. At .82 the white dropped to #ffe3d1 and the contrast on orange
@@ -937,14 +937,11 @@ html:not(.dark) .pv .pv-card {
   color: inherit; padding: .06em .22em; border-radius: .22em;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-/* Light: pale fills under #0e0e2c type (all above 12:1). Dark: deep fills
-   under #f1f2ff type (all above 6:1). */
-.pv-tq__hl--0 { background: #c9f2dc; }
-.pv-tq__hl--1 { background: #fde9a6; }
-.pv-tq__hl--2 { background: #e6d6fa; }
-.dark .pv-tq__hl--0 { background: #17624a; }
-.dark .pv-tq__hl--1 { background: #6b5512; }
-.dark .pv-tq__hl--2 { background: #5a2f78; }
+/* ONE fill, the brand's navy at two strengths. It used to rotate mint, butter
+   and lavender, three hues that meant nothing. Light: pale navy under #0e0e2c
+   type. Dark: deep navy under #f1f2ff type. Both measured in the check run. */
+.pv-tq__hl { background: #dfe0f5; }
+.dark .pv-tq__hl { background: #2a2c56; }
 .pv-tq__q figcaption { margin-top: auto; display: flex; align-items: center; gap: 10px; min-width: 0; }
 /* White on navy in both themes: a brand surface keeps its type colour. */
 .pv-tq__av {

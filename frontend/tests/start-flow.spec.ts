@@ -13,8 +13,8 @@ test("the header and hero buttons open /start", async ({ page }) => {
   await skipIntro(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/", { waitUntil: "load" });
-  await expect(page.locator("header").getByRole("link", { name: /Start a Project/ })).toHaveAttribute("href", "/start");
-  await expect(page.locator(".hero-film").getByRole("link", { name: /Start a Project/ })).toHaveAttribute("href", "/start");
+  await expect(page.locator("header").getByRole("link", { name: /Start a project/i })).toHaveAttribute("href", "/start");
+  await expect(page.locator(".hero-film").getByRole("link", { name: /Start a project/i })).toHaveAttribute("href", "/start");
 });
 
 test("four screens, a refusal on an empty one, and an enquiry sent to the contact endpoint", async ({ page }) => {

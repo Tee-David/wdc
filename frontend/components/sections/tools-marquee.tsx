@@ -27,8 +27,8 @@ export default function ToolsMarquee() {
        is several copies wide, and the hero section that used to hold it was
        doing the clipping. Without this the page was 20,000px wide. */
     <div className="mx-auto w-full max-w-[1280px] overflow-x-clip px-4 md:px-6 lg:px-10">
-      <p className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.25em] text-muted">
-        Powering brands with the world&apos;s best tools
+      <p className="mb-5 text-center font-heading text-sm font-medium tracking-wide text-muted">
+        Tools we work in
       </p>
       <LogoLoop
         logos={MARQUEE_LOGOS}

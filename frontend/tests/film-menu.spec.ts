@@ -51,7 +51,7 @@ test.describe("on a desktop", () => {
 
     /* The header's own button and CTA stay on screen over the reel. */
     await expect(page.getByRole("button", { name: "Close menu" })).toBeVisible();
-    await expect(page.locator("header").getByRole("link", { name: /Start a Project/ })).toBeVisible();
+    await expect(page.locator("header").getByRole("link", { name: /Start a project/i })).toBeVisible();
 
     await page.locator(".fm-frame.is-centre").click();
     await expect(page).toHaveURL(/\/work$/, { timeout: 8000 });
