@@ -214,7 +214,9 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       /* Nothing here uses any of them, so nothing here should be able to ask.
          This is also what stops an embedded third party asking on our behalf. */
-      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+      // The microphone is open to the JotForm chat (Tee) only, for its voice call. With microphone=() Chrome on
+      // Android blocked the call even after the visitor allowed the microphone (Safari ignores this header).
+      { key: "Permissions-Policy", value: 'camera=(), microphone=("https://www.jotform.com"), geolocation=(), payment=(), usb=(), interest-cohort=()' },
       { key: "X-Frame-Options", value: "DENY" },
       { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
     ];
